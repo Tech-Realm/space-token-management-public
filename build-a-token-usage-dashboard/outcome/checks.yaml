@@ -1,0 +1,8 @@
+# Run with the pack folder as the working directory (lp pack check does this).
+checks:
+  - name: dashboard-renders
+    run: "mkdir -p outcome/out && python3 code/usage_dash.py outcome/fixtures/usage.csv outcome/out/usage.html && grep -o '<h2>By' outcome/out/usage.html | wc -l | tr -d ' '"
+    expect_stdout: "4"
+  - name: totals-correct
+    run: "grep -o 'USD 0.246800' outcome/out/usage.html"
+    expect_stdout: "USD 0.246800"

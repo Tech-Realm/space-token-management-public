@@ -1,0 +1,39 @@
+name: issue-scoped-api-tokens
+version: 1.0.0
+category: enterprise
+summary: "Issue, scope, verify, rotate and revoke per-user/team API tokens (hashed at rest, shown once, admin-gated)"
+needs: {env: [TOKENS_ADMIN_SECRET], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own glue/config/code (TechRealm), MIT; upstream projects are referenced by URL under their own licences; fixtures are synthetic"
+status: tested
+public_candidate: true
+level: L2
+verification: L2
+outcome_id: issue-scoped-api-tokens
+outcome: "A user or team gets an API token with only the scopes it needs; the token can be verified, rotated and revoked, and the raw value is never stored."
+inputs: "see spec/SPEC.md Steps; synthetic examples in outcome/fixtures"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verification_checks: "lifecycle-selftest; cli-issue-list-export; issue-refused-without-admin-secret"
+evidence: "outcome/results.json (run r_9c707af0dc, route stdlib-sqlite, 2026-12-04; 3 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.68s local compute per run, API $0 (free route stdlib-sqlite)"
+compatibility: "macOS 15 (author machine), Python 3.9+ stdlib; Linux expected to work, untested"
+upstream:
+  - {repo: "https://github.com/BerriAI/litellm", license: "NOASSERTION", version: "v1.112.1", license_detail: "MIT outside litellm/enterprise/ (commercial)", license_flag: "open-core"}
+  - {repo: "https://github.com/openmeterio/openmeter", license: "Apache-2.0", version: "v1.0.0-beta.241"}
+routes:
+  - id: stdlib-sqlite
+    cost: local
+    run: "python3 code/tokens.py --db tokens.db selftest"
+    needs: {tools: [python3], env: []}
+  - id: litellm-virtual-keys
+    cost: local
+    run: "POST /key/generate on a self-hosted LiteLLM proxy"
+    needs: {tools: [docker], env: []}
+    note: "see run-a-metered-llm-gateway for the compose"
+paid_required: false
+own_route: stdlib-sqlite
+authored_by: agent:content

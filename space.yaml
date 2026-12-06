@@ -1,0 +1,9 @@
+id: token-management-public
+title: "Token management (API keys, scopes, metering, quotas) (public packs)"
+category: enterprise
+category_title: "Enterprise & templates"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the token-management space: 2 complete public packs."
+license: MIT
+env: [TOKENS_ADMIN_SECRET]

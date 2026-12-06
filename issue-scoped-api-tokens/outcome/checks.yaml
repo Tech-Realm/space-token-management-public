@@ -1,0 +1,11 @@
+# Run with the pack folder as the working directory (lp pack check does this).
+checks:
+  - name: lifecycle-selftest
+    run: "mkdir -p outcome/out && python3 code/tokens.py --db outcome/out/selftest.db selftest"
+    expect_regex: "RESULT OK"
+  - name: cli-issue-list-export
+    run: "rm -f outcome/out/cli.db && mkdir -p outcome/out && export TOKENS_ADMIN_SECRET=check-only && python3 code/tokens.py --db outcome/out/cli.db issue alice --team growth --scopes read,llm >/dev/null && python3 code/tokens.py --db outcome/out/cli.db list | grep -c alice"
+    expect_stdout: "1"
+  - name: issue-refused-without-admin-secret
+    run: "env -u TOKENS_ADMIN_SECRET python3 code/tokens.py --db outcome/out/cli.db issue mallory"
+    expect_exit: 1

@@ -1,0 +1,35 @@
+name: build-a-token-usage-dashboard
+version: 1.0.0
+category: enterprise
+summary: "Turn per-key usage into a usage dashboard (by user, team, day and key) as one static HTML page"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own glue/config/code (TechRealm), MIT; upstream projects are referenced by URL under their own licences; fixtures are synthetic"
+status: tested
+public_candidate: true
+level: L2
+verification: L2
+outcome_id: usage-dashboard
+outcome: "Anyone can open one page and see where API spend goes per user, team, day and key."
+inputs: "see spec/SPEC.md Steps; synthetic examples in outcome/fixtures"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verification_checks: "dashboard-renders; totals-correct"
+evidence: "outcome/results.json (run r_8bc1b43a78, route static-html, 2026-12-04; 2 checks passed)"
+reliability: "1/2"
+cost: "measured: ~0.2s local compute per run, API $0 (free route static-html)"
+compatibility: "macOS 15 (author machine), Python 3.9+ stdlib; Linux expected to work, untested"
+routes:
+  - id: static-html
+    cost: local
+    run: "python3 code/usage_dash.py usage.csv usage.html"
+    needs: {tools: [python3], env: []}
+  - id: metabase
+    cost: local
+    needs: {tools: [docker], env: []}
+    note: "point finance-dashboards/self-host-metabase at the usage table"
+paid_required: false
+own_route: static-html
+authored_by: agent:content

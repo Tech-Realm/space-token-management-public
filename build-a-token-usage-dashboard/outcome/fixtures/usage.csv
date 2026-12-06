@@ -1,0 +1,4 @@
+day,user,team,token_id,model,requests,tokens_in,tokens_out,usd
+2026-12-03,alice,growth,tk_a1,glm-5,40,120000,30000,0.138
+2026-12-03,bob,ops,tk_b1,small,300,900000,100000,0.065
+2026-12-04,alice,growth,tk_a1,glm-5,12,40000,9000,0.0438

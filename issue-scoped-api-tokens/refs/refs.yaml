@@ -1,0 +1,6 @@
+refs:
+  - {url: "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens", rights: "public docs, referenced"}
+  - {url: "https://docs.python.org/3/library/secrets.html", rights: "public docs, referenced"}
+  - {url: "https://docs.litellm.ai/docs/proxy/virtual_keys", rights: "public docs, referenced"}
+  - {url: "https://github.com/BerriAI/litellm", rights: "upstream NOASSERTION, referenced not copied"}
+  - {url: "https://github.com/openmeterio/openmeter", rights: "upstream Apache-2.0, referenced not copied"}
